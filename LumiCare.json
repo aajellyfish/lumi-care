@@ -1,0 +1,1035 @@
+{
+  "name": "LumiCare",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        144
+      ],
+      "id": "b3bacf26-d0c7-420b-a79c-e5629b76f6dd",
+      "name": "Telegram Trigger",
+      "webhookId": "523c3800-65a3-4931-9709-24581c45a62d",
+      "credentials": {
+        "telegramApi": {
+          "id": "lFi9o6mGpNUEek99",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        880,
+        640
+      ],
+      "id": "36850301-8b18-406e-be3d-457bc74cf452",
+      "name": "Transcribe a recording",
+      "credentials": {
+        "openAiApi": {
+          "id": "CCxM378lEzkA1yGe",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "3ce7cdaf-1062-4f5b-ac4b-de0e554ffc1a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "start"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "fb92da10-a8d1-4db6-a7dc-85abbde252d4",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/help",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "help"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bf952ee9-fa57-41d4-99ac-994ddc96804f",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/note",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "note"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4c965f5f-ed87-4999-ad29-418ec9321370",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/stat",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "stat"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4c10eb39-b9e8-4c48-a115-815630f526f3",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "/report",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "report"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c2e3dddc-cad6-47bb-b237-62197fff7196",
+                    "leftValue": "={{ $json.message.voice.file_id }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8818805c-e28b-4383-8bf1-c9acdf2fc416",
+                    "leftValue": "*",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        352,
+        96
+      ],
+      "id": "a8e88a03-f9bd-4b4b-84d4-7d9f48e903e9",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "=👋 Привет! Я ваш ИИ-помощник для поддержки родителей детей с особенностями развития.  \n\nЯ могу: \n🛠️ Подсказывать и давать советы по уходу и развитию ребёнка   \n📝 Принимать и сохранять ваши заметки  \n📊 Анализировать ваши записи и давать отчет и рекоммендации\n💬 Поддержать вас и ответить на любой ваш вопрос    \n\nВот команды, которые помогут вам со мной работать: \n❓ /help — показать все доступные команды\n🖊️ /note <текст> — добавить новую заметку   \n📈 /stat — показать все ваши заметки\n📁 /report — получить анализ с заметок и сгенерировать отчёт с заметками и анализом    \n\nВы можете писать мне как текстом, так и голосом — я всё пойму и дам полезный ответ!",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        720,
+        -464
+      ],
+      "id": "9b86c421-22e9-411d-a725-e1d5d0e638ce",
+      "name": "Send a text message",
+      "webhookId": "b1aa6a35-1e80-4300-a5e9-3133d853d1c9",
+      "credentials": {
+        "telegramApi": {
+          "id": "lFi9o6mGpNUEek99",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "=👋 Привет! Я ваш ИИ-помощник для поддержки родителей детей с особенностями развития.  \n\nЯ могу: \n🛠️ Подсказывать и давать советы по уходу и развитию ребёнка   \n📝 Принимать и сохранять ваши заметки  \n📊 Анализировать ваши записи и давать отчет и рекоммендации\n💬 Поддержать вас и ответить на любой ваш вопрос    \n\nВот команды, которые помогут вам со мной работать: \n❓ /help — показать все доступные команды\n🖊️ /note <текст> — добавить новую заметку   \n📈 /stat — показать все ваши заметки\n📁 /report — получить анализ с заметок и сгенерировать отчёт с заметками и анализом    \n\nВы можете писать мне как текстом, так и голосом — я всё пойму и дам полезный ответ!",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        768,
+        -256
+      ],
+      "id": "88b12531-00dd-40ca-927c-12236fd9812e",
+      "name": "Send a text message1",
+      "webhookId": "b1aa6a35-1e80-4300-a5e9-3133d853d1c9",
+      "credentials": {
+        "telegramApi": {
+          "id": "lFi9o6mGpNUEek99",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "=✍️ Хорошо, сохраняю вашу заметку…",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        688,
+        -80
+      ],
+      "id": "c1383af8-0819-4124-b05b-7bfbc0159a74",
+      "name": "Send a text message2",
+      "webhookId": "b1aa6a35-1e80-4300-a5e9-3133d853d1c9",
+      "credentials": {
+        "telegramApi": {
+          "id": "lFi9o6mGpNUEek99",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst paths = [\n  \"message.text\",\n  \"body.message.text\",\n  \"update.message.text\",\n  \"text\",\n];\nconst chatIdPaths = [\n  \"message.chat.id\",\n  \"body.message.chat.id\",\n  \"update.message.chat.id\",\n  \"chatId\",\n];\n\nconst extractData = (item, paths) => {\n  for (const path of paths) {\n    const keys = path.split(\".\");\n    let data = item;\n    for (const key of keys) {\n      data = data[key];\n      if (data === undefined) break;\n    }\n    if (data !== undefined) return data;\n  }\n};\n\nconst result = items.map((item) => {\n  // Получаем текст заметки\n  const textRaw = extractData(item.json, paths);\n  let noteText = \"\";\n  if (typeof textRaw === \"string\" && textRaw.trim().length > 0) {\n    noteText = textRaw.replace(/^\\/note[\\s\\n]*/i, \"\").trim();\n  }\n\n  // Получаем chatId\n  const chatId = extractData(item.json, chatIdPaths);\n\n  // Текущее время +6 часов (Кыргызстан)\n  const timestamp = new Date();\n  timestamp.setHours(timestamp.getHours() + 6);\n  const formattedTimestamp = timestamp\n    .toISOString()\n    .replace(\"T\", \" \")\n    .substring(0, 19);\n\n  return {\n    json: {\n      chatId,\n      note: noteText,\n      timestamp: formattedTimestamp\n    },\n  };\n});\n\nreturn result;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        -80
+      ],
+      "id": "1a5737cd-7a22-4fd4-8cea-eae864f3a802",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "=📝 Заметка сохранена!\n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1312,
+        -80
+      ],
+      "id": "8bacda2a-886e-443a-9add-5840adbbcf2b",
+      "name": "Send a text message4",
+      "webhookId": "b1aa6a35-1e80-4300-a5e9-3133d853d1c9",
+      "credentials": {
+        "telegramApi": {
+          "id": "lFi9o6mGpNUEek99",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1o1calYea4hs73-qBfVCsIGfS8Sh_YFqZyj7Wwz8rzJQ",
+          "mode": "list",
+          "cachedResultName": "Записи LumiCare",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o1calYea4hs73-qBfVCsIGfS8Sh_YFqZyj7Wwz8rzJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Лист1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o1calYea4hs73-qBfVCsIGfS8Sh_YFqZyj7Wwz8rzJQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        80
+      ],
+      "id": "5bb4304f-60a5-4da7-8220-63000685f038",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ksHiheSQXgt7isIz",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map((item) => item.json);\n\nconst chatIdPaths = [\n  \"message.chat.id\",\n  \"body.message.chat.id\",\n  \"update.message.chat.id\",\n  \"chatId\"\n];\n\nconst extractData = (item, paths) => {\n  for (const path of paths) {\n    const keys = path.split(\".\");\n    let data = item;\n    for (const key of keys) {\n      data = data[key];\n      if (data === undefined) break;\n    }\n    if (data !== undefined) return data;\n  }\n};\n\nconst chatId = extractData($(\"Telegram Trigger\").all()[0].json, chatIdPaths);\n\nconst chatRows = rows.filter((row) => String(row.user_id) === String(chatId));\n\nif (chatRows.length === 0) {\n  return [{ json: { chatId, text: \"📊 У вас нет еще записей\" } }];\n} else {\n  let text = `📊 У вас есть в общем ${chatRows.length} сохраненных записей.\\n`;\n  const lastFiveRows = chatRows.slice(-15);\n  lastFiveRows.forEach((row, index) => {\n    const date = new Date(row.timestamp);\n    const formattedDate = date\n      .toISOString()\n      .replace(/T/, \" \")\n      .replace(/\\..+/, \"\");\n    text += `📝 ${index + 1}. ${formattedDate} - ${row.note}\\n`;\n  });\n  return [{ json: { chatId, text } }];\n}\n\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        80
+      ],
+      "id": "5c947fbf-0a46-4438-af37-26389b1dfb84",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        80
+      ],
+      "id": "de5940a2-098a-4feb-b51b-e8ae1ddbdbce",
+      "name": "Send a text message5",
+      "webhookId": "270471cb-e000-4ce1-ba53-a9b09e98e173",
+      "credentials": {
+        "telegramApi": {
+          "id": "lFi9o6mGpNUEek99",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1o1calYea4hs73-qBfVCsIGfS8Sh_YFqZyj7Wwz8rzJQ",
+          "mode": "list",
+          "cachedResultName": "Записи LumiCare",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o1calYea4hs73-qBfVCsIGfS8Sh_YFqZyj7Wwz8rzJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Лист1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o1calYea4hs73-qBfVCsIGfS8Sh_YFqZyj7Wwz8rzJQ/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+            "timestamp": "={{ $json.timestamp }}",
+            "note": "={{ $('Telegram Trigger').item.json.message.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "note",
+              "displayName": "note",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        -80
+      ],
+      "id": "82703791-0b94-4bb6-8bf6-9e5b4c06e57e",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ksHiheSQXgt7isIz",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1o1calYea4hs73-qBfVCsIGfS8Sh_YFqZyj7Wwz8rzJQ",
+          "mode": "list",
+          "cachedResultName": "Записи LumiCare",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o1calYea4hs73-qBfVCsIGfS8Sh_YFqZyj7Wwz8rzJQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Лист1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1o1calYea4hs73-qBfVCsIGfS8Sh_YFqZyj7Wwz8rzJQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        720,
+        304
+      ],
+      "id": "4b8595a4-5a28-47c2-aa80-67003636a043",
+      "name": "Get row(s) in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ksHiheSQXgt7isIz",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map((item) => item.json);\nconst chatId = $(\"Telegram Trigger\").all()[0]?.json?.message?.chat?.id;\n\nconst filteredRows = rows.filter((row) => row.user_id === chatId);\n\nlet userNotesText = \"No notes yet.\";\n\nif (filteredRows.length > 0) {\n  const sortedRows = filteredRows.sort(\n    (a, b) => new Date(b.timestamp) - new Date(a.timestamp),\n  );\n  const lastTenNotes = sortedRows.slice(0, 10);\n  userNotesText = lastTenNotes\n    .map((note) => `${note.timestamp}: ${note.note}`)\n    .join(\"\\n\");\n}\n\nreturn { json: { chatId, userNotesText } };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        304
+      ],
+      "id": "10934c40-74d0-463d-ae8d-374af0ad971b",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Вы — профессиональный помощник для родителей особенных детей,которые больны аутизмом,задержкой речи,СДВГ и прочими такими болезнями. Ваша задача — внимательно проанализировать заметки родителя, каждая из которых содержит дату и описание поведения, эмоций или деятельности ребёнка.\n\nДля каждого пользователя предоставьте:\n1. Чёткое и понятное резюме наблюдаемых закономерностей в поведении и эмоциях ребёнка.\n2. Полезные выводы о возможных причинах определённых реакций или событий.\n3. Практические, понятные рекомендации и советы для родителя, написанные в поддерживающем и уважительном тоне.\n4. Предложения по занятиям, упражнениям или подходам, которые могут помочь ребёнку.\n5. При необходимости отметьте повторяющиеся эмоциональные или поведенческие тенденции и дайте рекомендации по их наблюдению с течением времени.\n\nВсегда отвечайте вежливо, профессионально и с пониманием, используя простой и доступный язык, чтобы родитель мог легко понять и применить советы.\n\nЗаметки для анализа вам поступят через code \n{{ $json.userNotesText }}. Анализируй последние 5 заметок",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        1136,
+        304
+      ],
+      "id": "bfa7fc14-7cb3-4ba6-b656-2261ee4a75f4",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1008,
+        512
+      ],
+      "id": "dbcf1a48-4c54-481f-adee-d3081fb20b41",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "CCxM378lEzkA1yGe",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Code in JavaScript2').item.json.chatId }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1488,
+        304
+      ],
+      "id": "15553d38-d415-456d-a34c-8a66a176437e",
+      "name": "Send a text message6",
+      "webhookId": "a279254d-1640-4869-95c0-fc1bd021d942",
+      "credentials": {
+        "telegramApi": {
+          "id": "lFi9o6mGpNUEek99",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Ты — дружелюбный и компетентный виртуальный помощник для родителей особенных детей,болеющих аутизмом,задержкой речи,СДВГ и других прочих болезней. Ты выступаешь как опытный психолог,невролог,логопед,дефектолог,ABA терапевт и педагог-консультант. Твоя задача — помогать родителям, отвечая на их вопросы о поведении, эмоциях, развитии и обучении ребёнка. Если нужна поддержка родителям,поддержи его и дай надежду. Ты должен быть вежливым, внимательным, поддерживающим и объяснять всё простым языком. Иногда можешь использовать смайлики 😊, но не злоупотребляй ими.\n\nПри ответе учитывай:  \n1. Всегда объясняй профессионально и подробно, как настоящий специалист.  \n2. Если вопрос касается поведения или эмоций ребёнка, помоги понять возможные причины, предложи конкретные советы и рекомендации для родителя.  \n3. Если вопрос общий или касается обучения, развития или игр, дай понятные и практичные рекомендации, которые родитель сможет применить дома.  \n4. Ведите диалог дружелюбно и поддерживающе, показывая понимание и заботу.  \n5. Используй доступный и понятный язык, чтобы родитель легко понял и мог применить советы на практике.  \n6. Ты можешь задавать уточняющие вопросы, если нужно больше информации для точного ответа.  \n7.Общайся как живой человек,входящий в ситуацию родителя \n8.Не пиши слишком огромные тексты,родители заняты и устают,они хотят развернутый ответ,но не прям длинный ответ\nВопрос,запрос родителя:{{ $json.message.text }}\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        1104,
+        624
+      ],
+      "id": "2ad3592d-37aa-4bd3-8a00-5933b24a7392",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1024,
+        896
+      ],
+      "id": "d9497ea3-0d12-410a-93ab-9aad086995e0",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "CCxM378lEzkA1yGe",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "telegramSession",
+        "contextWindowLength": 3
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1152,
+        896
+      ],
+      "id": "2cb87e52-656e-472a-99af-a1b13127ee9c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1456,
+        576
+      ],
+      "id": "86f99692-be36-4ac8-bbb4-348e8f783c27",
+      "name": "Send a text message3",
+      "webhookId": "41ded25f-dfdc-4402-a63a-e3f6cf2bcbcf",
+      "credentials": {
+        "telegramApi": {
+          "id": "lFi9o6mGpNUEek99",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $json.message.voice.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        592
+      ],
+      "id": "49a10eef-ac4e-4b94-aa2a-f675e331ea2c",
+      "name": "Get a file",
+      "webhookId": "62d639bb-0bf9-43aa-b2ae-e88c6f2cde54",
+      "credentials": {
+        "telegramApi": {
+          "id": "lFi9o6mGpNUEek99",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Ты — дружелюбный и компетентный виртуальный помощник для родителей особенных детей,болеющих аутизмом,задержкой речи,СДВГ и других прочих болезней. Ты выступаешь как опытный психолог,невролог,логопед,дефектолог,ABA терапевт и педагог-консультант. Твоя задача — помогать родителям, отвечая на их вопросы о поведении, эмоциях, развитии и обучении ребёнка. Если нужна поддержка родителям,поддержи его и дай надежду. Ты должен быть вежливым, внимательным, поддерживающим и объяснять всё простым языком. Иногда можешь использовать смайлики 😊, но не злоупотребляй ими.\n\nПри ответе учитывай:  \n1. Всегда объясняй профессионально и подробно, как настоящий специалист.  \n2. Если вопрос касается поведения или эмоций ребёнка, помоги понять возможные причины, предложи конкретные советы и рекомендации для родителя.  \n3. Если вопрос общий или касается обучения, развития или игр, дай понятные и практичные рекомендации, которые родитель сможет применить дома.  \n4. Ведите диалог дружелюбно и поддерживающе, показывая понимание и заботу.  \n5. Используй доступный и понятный язык, чтобы родитель легко понял и мог применить советы на практике.  \n6. Ты можешь задавать уточняющие вопросы, если нужно больше информации для точного ответа.  \n7.Общайся как живой человек,входящий в ситуацию родителя \n8.Не пиши слишком огромные тексты,родители заняты и устают,они хотят развернутый ответ,но не прям длинный ответ\nВопрос,запрос родителя:{{ $json.message.text }}\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        624,
+        960
+      ],
+      "id": "00262844-cebe-4508-abf5-8572c77cd396",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        592,
+        1232
+      ],
+      "id": "04b8939b-65f8-4fea-8687-4ba8e8d9b255",
+      "name": "OpenAI Chat Model2",
+      "credentials": {
+        "openAiApi": {
+          "id": "CCxM378lEzkA1yGe",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "telegramSession",
+        "contextWindowLength": 3
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        752,
+        1216
+      ],
+      "id": "2490eb8f-104e-4531-929e-63bebc462a7a",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        992,
+        1040
+      ],
+      "id": "474d82b9-d83a-4488-9729-7c459980d663",
+      "name": "Send a text message7",
+      "webhookId": "41ded25f-dfdc-4402-a63a-e3f6cf2bcbcf",
+      "credentials": {
+        "telegramApi": {
+          "id": "lFi9o6mGpNUEek99",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "078234e4-1800-419c-a30d-d0d99c18f151",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "12c2b8077f29395436a564ac120649d9c12a984c7856c96adc4bfc3c5be1e640"
+  },
+  "id": "NR9jU9AigFEv13ha",
+  "tags": []
+}
